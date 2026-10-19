@@ -1,0 +1,125 @@
+[
+    {
+        "id": "1",
+        "title": "SaveBlood",
+        "subtitle": "A Blood Donation Platform",
+        "description": "Developed a full-stack blood donation platform connecting donors with recipients for faster emergency blood access. Implemented secure authentication and role-based access control for donors, volunteers, and admins. Built blood request, donor management, and donation tracking features with dynamic data handling. Designed a responsive, user-friendly interface optimized for a seamless cross-device experience.",
+        "image": "/images/saveblood.png",
+        "githubLink": "https://github.com/ashik-mridha/SaveBlood",
+        "liveLink": "https://save-blood-snowy.vercel.app/",
+        "serverLink": "https://github.com/ashik-mridha/SaveBlood-server",
+        "tags": [
+            "React",
+            "Node.js",
+            "Express.js",
+            "MongoDB",
+            "Authentication",
+            "Role-Based Access Control",
+            "Blood Donation"
+        ],
+        "color": "from-red-500/10 via-slate-950 to-rose-500/10",
+        "border": "border-red-500/20",
+        "glow": "bg-red-500/10"
+    },
+    {
+        "id": 2,
+        "title": "Idea Vault",
+        "subtitle": "Share startup concepts with founders worldwide",
+        "image": "/images/ideavault.png",
+        "tags": [
+            "React",
+            "Node.js",
+            "Express.js",
+            "MongoDB",
+            "Firebase",
+            "Tailwind",
+            "JWT",
+            "Batter Auth"
+        ],
+        "color": "from-emerald-500/10 to-teal-500/10",
+        "border": "border-emerald-500/30",
+        "glow": "bg-emerald-500/10",
+        "liveLink": "https://idea-vault-35bc.vercel.app/?fbclid=IwY2xjawSN9_hleHRuA2FlbQIxMABicmlkETE1OXl5Znc3MFJ1bjFoVER4c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHq73nw0B8apgLHY-P1Vq8RZ240RGXNz5PTPPscP_68TLScGih3Teh8_XlT2W_aem_znAqYOYnFwdE0bAoRz6CQg",
+        "githubLink": "https://github.com/ashikmridha793/ideaVault",
+        "description": "An idea-sharing platform where founders and innovators showcase business concepts, collect feedback, and connect with collaborators.",
+        "features": [
+            "Startup idea submission and feed",
+            "Secure auth with Firebase and JWT",
+            "Responsive layout with Tailwind CSS",
+            "Backend API built on Node.js and Express"
+        ]
+    },
+    {
+        "id": 3,
+        "title": "Skil Shaper",
+        "subtitle": "Easy, Affordable Hostel for Study",
+        "image": "/images/skillsphere.png",
+        "tags": [
+            "React",
+            "Node.js",
+            "MongoDB",
+            "Firebase",
+            "Batter Auth"
+        ],
+        "color": "from-cyan-500/10 to-indigo-500/10",
+        "border": "border-cyan-500/30",
+        "glow": "bg-cyan-500/10",
+        "liveLink": "https://a-8-skil-shaper.vercel.app/?fbclid=IwY2xjawSN985leHRuA2FlbQIxMABicmlkETE1OXl5Znc3MFJ1bjFoVER4c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHgxYDO6Y0mIObhDtHO838QawxJ6cO9y9QXiYQ1b08X1Rv8nC4NBGaGB4jDhY_aem_nP7nNzilEDrsC5cGOmavuQ",
+        "githubLink": "https://github.com/ashikmridha793/a-8_skil-shaper",
+        "description": "A hostel booking front-end optimized for students, featuring affordable stay options, easy reservation flow, and real-time availability.",
+        "features": [
+            "Room listings with filters",
+            "User-friendly reservation UI",
+            "Firebase authentication",
+            "Modern React + Tailwind styling"
+        ]
+    },
+    {
+        "id": 4,
+        "title": "Keen Keepers",
+        "subtitle": "Your personal shelf of meaningful connections.",
+        "image": "/images/keenkeeper.png",
+        "tags": [
+            "React",
+            "Node.js",
+            "React Router",
+            "Tailwind"
+        ],
+        "color": "from-blue-500/10 to-cyan-500/10",
+        "border": "border-blue-500/30",
+        "glow": "bg-blue-500/10",
+        "liveLink": "https://assignment-7-liard.vercel.app/?fbclid=IwY2xjawSN-BFleHRuA2FlbQIxMABicmlkETE1OXl5Znc3MFJ1bjFoVER4c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvXCHy9K7uZSZC7-Bp24VgvBuzmkr9u9mS3sl5MrT_TTkVskp9Jc7qoUSnQ6_aem_uMv920autTiOo9WkKh6VYw",
+        "githubLink": "https://github.com/ashikmridha793/assignment-7",
+        "description": "A contact management app for preserving and organizing meaningful relationships with a clean digital shelf for every connection.",
+        "features": [
+            "Save and categorize contacts",
+            "Easy navigation with React Router",
+            "Customizable tags and notes",
+            "Responsive design for all screen sizes"
+        ]
+    },
+    {
+        "id": 5,
+        "title": "Digitool",
+        "subtitle": "Supercharge Your Digital Workflow",
+        "image": "/images/digtools.png",
+        "tags": [
+            "React",
+            "Node.js",
+            "Tailwind"
+        ],
+        "color": "from-purple-500/10 to-pink-500/10",
+        "border": "border-purple-500/30",
+        "glow": "bg-purple-500/10",
+        "liveLink": "https://assignment-digitul-plutform.netlify.app/?fbclid=IwY2xjawSN-GNleHRuA2FlbQIxMABicmlkETE1OXl5Znc3MFJ1bjFoVER4c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHt7dHQO0YDXDKLso1WhoiCTxHRDJoHRKvkRxekK4wsKT3bj-_ITt0VPdE-oZ_aem_nUtXWj8nmQuSOwp4j21UCQ",
+        "githubLink": "https://github.com/ashikmridha793/assignment-6",
+        "description": "A digital workspace toolkit that brings productivity tools into one polished interface for fast, modern workflows.",
+        "features": [
+            "Project organization panels",
+            "Task tracking widgets",
+            "Clean, responsive build with Tailwind",
+            "API-driven backend architecture"
+        ]
+    }
+    
+]
