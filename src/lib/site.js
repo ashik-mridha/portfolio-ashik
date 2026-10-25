@@ -33,7 +33,7 @@ export const site = {
   intro: true,
   // Flip to false to hide the pulsing "Available for work" badge.
   available: true,
-  email: "ashikmridha792@gmail.com",
+  email: "ashikmridha43@gmail.com",
   phone: { display: "+880 1341 468079", tel: "+8801341468079" },
   whatsapp: { display: "+880 1622 517852", href: "https://wa.me/8801622517852" },
   social: {
