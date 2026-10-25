@@ -1,26 +1,36 @@
-export default function Loading() {
+import { Container, Section } from "@/components/ui/Container";
+
+function SkeletonCard() {
   return (
-    <div className="min-h-screen bg-[#020617] text-white flex items-center justify-center px-4 py-16">
-      <div className="w-full max-w-6xl space-y-8 animate-pulse">
-        <div className="h-28 rounded-[2rem] border border-white/10 bg-slate-950/80" />
-        <div className="grid gap-8 md:grid-cols-2">
-          {Array.from({ length: 4 }).map((_, index) => (
-            <div
-              key={index}
-              className="rounded-[2rem] border border-white/10 bg-slate-950/80 p-6"
-            >
-              <div className="h-56 rounded-[1.5rem] bg-slate-900/70 mb-6" />
-              <div className="h-5 w-2/3 rounded-full bg-slate-900/70 mb-3" />
-              <div className="h-4 w-1/2 rounded-full bg-slate-900/70 mb-3" />
-              <div className="grid gap-3 grid-cols-2">
-                <span className="h-8 rounded-full bg-slate-900/70 block" />
-                <span className="h-8 rounded-full bg-slate-900/70 block" />
-              </div>
-              <div className="mt-6 h-12 rounded-full bg-slate-900/70" />
-            </div>
-          ))}
+    <div className="glass overflow-hidden rounded-xl" aria-hidden="true">
+      <div className="aspect-[16/9] animate-pulse bg-fg/10" />
+      <div className="space-y-3 p-6">
+        <div className="h-5 w-2/3 animate-pulse rounded bg-fg/10" />
+        <div className="h-4 w-full animate-pulse rounded bg-fg/10" />
+        <div className="flex gap-2 pt-2">
+          <div className="h-6 w-16 animate-pulse rounded bg-fg/10" />
+          <div className="h-6 w-16 animate-pulse rounded bg-fg/10" />
+          <div className="h-6 w-16 animate-pulse rounded bg-fg/10" />
         </div>
       </div>
     </div>
+  );
+}
+
+export default function Loading() {
+  return (
+    <Section className="pt-32 sm:pt-40" role="status" aria-label="Loading projects">
+      <Container>
+        <div className="mx-auto mb-14 max-w-xl space-y-4 text-center" aria-hidden="true">
+          <div className="mx-auto h-4 w-24 animate-pulse rounded bg-fg/10" />
+          <div className="mx-auto h-10 w-64 animate-pulse rounded bg-fg/10" />
+        </div>
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {[0, 1, 2].map((i) => (
+            <SkeletonCard key={i} />
+          ))}
+        </div>
+      </Container>
+    </Section>
   );
 }

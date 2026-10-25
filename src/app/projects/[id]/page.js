@@ -1,106 +1,136 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { promises as fs } from "fs";
-import { join } from "path";
+import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiCheck, FiGithub, FiServer } from "react-icons/fi";
+import { Container, Section } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
+import { Badge } from "@/components/ui/Badge";
+import { Card } from "@/components/ui/Card";
+import { Reveal } from "@/components/animations/Reveal";
+import { ImageLightbox } from "@/components/sections/ImageLightbox";
+import { ProjectCard } from "@/components/sections/ProjectCard";
+import { getAdjacentProjects, getProject, getRelatedProjects, projects } from "@/data/projects";
 
-async function getProject(id) {
-  const projectsPath = join(process.cwd(), "public", "projects.json");
-  const raw = await fs.readFile(projectsPath, "utf8");
-  const projects = JSON.parse(raw);
-  return projects.find((project) => String(project.id) === String(id));
+// Unknown ids return a real 404 status instead of a streamed 200.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return projects.map((p) => ({ id: p.id }));
+}
+
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const project = getProject(id);
+  if (!project) return { title: "Project not found" };
+  return {
+    title: project.title,
+    description: `${project.subtitle}. ${project.description}`.slice(0, 200),
+    alternates: { canonical: `/projects/${project.id}` },
+    openGraph: { title: `${project.title} | Ashik Mridha`, description: project.subtitle, type: "article" },
+  };
 }
 
 export default async function ProjectDetail({ params }) {
-  const project = await getProject(params.id);
+  const { id } = await params;
+  const project = getProject(id);
+  if (!project) notFound();
 
-  if (!project) {
-    notFound();
-  }
+  const { prev, next } = getAdjacentProjects(project.id);
+  const related = getRelatedProjects(project.id);
 
   return (
-    <div className="min-h-screen w-full bg-[#020617] text-white py-20 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl rounded-[2rem] border border-white/10 bg-slate-950/80 p-6 shadow-2xl shadow-slate-950/30 backdrop-blur-md">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-          <div className="relative w-full lg:w-1/2 h-90 overflow-hidden rounded-[1.5rem] border border-white/10 bg-slate-900">
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              className="object-cover"
-            />
-          </div>
+    <Section className="pt-28 sm:pt-36">
+      <Container className="max-w-5xl">
+        <Button href="/projects" variant="ghost" size="sm" icon={<FiArrowLeft aria-hidden="true" />} className="-ml-3 mb-6">
+          Back to projects
+        </Button>
 
-          <div className="w-full lg:w-1/2">
-            <p className="uppercase tracking-[6px] text-purple-400 text-xs sm:text-sm font-semibold">
-              Project Details
-            </p>
-            <h1 className="mt-4 text-4xl font-bold text-white sm:text-5xl">
-              {project.title}
-            </h1>
-            <p className="mt-4 text-gray-300 text-base leading-relaxed sm:text-lg">
-              {project.subtitle}
-            </p>
-            <p className="mt-4 text-gray-400 max-w-xl text-sm sm:text-base leading-relaxed">
-              {project.description}
-            </p>
+        <Reveal>
+          <ImageLightbox image={project.image} alt={`${project.title} project screenshot`} priority />
+        </Reveal>
 
-            <div className="mt-6 flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-[1px] text-gray-200"
-                >
-                  {tag}
-                </span>
-              ))}
+        <div className="mt-10 grid gap-10 lg:grid-cols-[1.6fr_1fr]">
+          <Reveal>
+            <Badge>Project details</Badge>
+            <h1 className="mt-4 font-display text-h2 font-bold tracking-tight">{project.title}</h1>
+            <p className="mt-2 text-lg text-accent-text">{project.subtitle}</p>
+            <p className="mt-6 leading-8 text-muted">{project.description}</p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href={project.liveLink} icon={<FiArrowUpRight aria-hidden="true" />}>
+                Live demo
+              </Button>
+              {project.githubLink && (
+                <Button href={project.githubLink} variant="secondary" icon={<FiGithub aria-hidden="true" />}>
+                  {project.serverLink ? "Client code" : "Source code"}
+                </Button>
+              )}
+              {project.serverLink && (
+                <Button href={project.serverLink} variant="secondary" icon={<FiServer aria-hidden="true" />}>
+                  Server code
+                </Button>
+              )}
             </div>
+          </Reveal>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a
-                href={project.liveLink}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="inline-flex items-center justify-center rounded-full bg-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-400"
-              >
-                View Live Demo
-              </a>
-              {project.githubLink && project.githubLink !== "#" ? (
-                <a
-                  href={project.githubLink}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="inline-flex items-center justify-center rounded-full bg-slate-900/90 px-5 py-3 text-sm font-semibold text-gray-100 border border-white/10 transition hover:bg-slate-800"
-                >
-                  View Code
-                </a>
-              ) : null}
-            </div>
-
-            <div className="mt-10 rounded-3xl bg-slate-900/80 p-6 border border-white/10">
-              <h2 className="text-xl font-semibold text-white">What you will see</h2>
-              <ul className="mt-4 space-y-3 text-sm text-gray-300">
-                {project.features.map((feature) => (
-                  <li key={feature} className="flex gap-3">
-                    <span className="mt-1 h-2 w-2 rounded-full bg-purple-400" />
-                    <span>{feature}</span>
+          <Reveal delay={0.1} className="space-y-5">
+            <Card className="p-6">
+              <h2 className="font-display text-lg font-bold">Key features</h2>
+              <ul className="mt-4 space-y-3 text-sm text-muted">
+                {project.features.map((f) => (
+                  <li key={f} className="flex gap-3">
+                    <FiCheck aria-hidden="true" className="mt-0.5 shrink-0 text-accent-text" />
+                    <span>{f}</span>
                   </li>
                 ))}
               </ul>
-            </div>
-          </div>
+            </Card>
+            <Card className="p-6">
+              <h2 className="font-display text-lg font-bold">Tech stack</h2>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {project.tags.map((t) => (
+                  <li key={t}>
+                    <Badge tone="neutral">{t}</Badge>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          </Reveal>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center">
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-          >
-            Back to portfolio
-          </Link>
-          <p className="text-sm text-gray-500">Project ID: {project.id}</p>
-        </div>
-      </div>
-    </div>
+        <nav aria-label="Project navigation" className="mt-16 grid gap-4 sm:grid-cols-2">
+          {[
+            { p: prev, label: "Previous project", Icon: FiArrowLeft, align: "text-left" },
+            { p: next, label: "Next project", Icon: FiArrowRight, align: "text-right sm:items-end" },
+          ].map(({ p, label, Icon, align }, i) => (
+            <Link
+              key={label}
+              href={`/projects/${p.id}`}
+              className={`glass group flex flex-col rounded-2xl p-5 transition-colors hover:border-primary/50 ${align}`}
+            >
+              <span className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-subtle ${i === 1 ? "flex-row-reverse" : ""}`}>
+                <Icon aria-hidden="true" /> {label}
+              </span>
+              <span className="mt-2 font-display text-lg font-bold">{p.title}</span>
+            </Link>
+          ))}
+        </nav>
+
+        {related.length > 0 && (
+          <section aria-labelledby="related-title" className="mt-20">
+            <h2 id="related-title" className="mb-6 font-display text-2xl font-bold">
+              Related projects
+            </h2>
+            <ul className="grid gap-6 md:grid-cols-3">
+              {related.map((p) => (
+                <li key={p.id}>
+                  <ProjectCard project={p} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </Container>
+    </Section>
   );
 }

@@ -1,15 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
   reactCompiler: true,
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**'
-      }
-    ]
-  }
+    formats: ["image/avif", "image/webp"],
+  },
+  poweredByHeader: false,
 };
 
 export default nextConfig;
