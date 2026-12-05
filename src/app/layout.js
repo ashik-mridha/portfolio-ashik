@@ -9,7 +9,7 @@ import { Preloader } from "@/components/layout/Preloader";
 import { LazyLayers } from "@/components/layout/LazyLayers";
 import { ScrollProgress } from "@/components/animations/ScrollProgress";
 import { site } from "@/lib/site";
-import profile from "@/assets/profile/ashik.jpg";
+import profile from "@/assets/profile/ashik.png";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
 const space = Space_Grotesk({ subsets: ["latin"], variable: "--font-space", display: "swap" });

@@ -12,7 +12,7 @@ import { Magnetic } from "@/components/animations/Magnetic";
 import { track } from "@/lib/analytics";
 import { useMotionPrefs } from "@/hooks/useMotionPrefs";
 import { site } from "@/lib/site";
-import profile from "@/assets/profile/ashik.jpg";
+import profile from "@/assets/profile/ashik.png";
 
 const FLOATERS = [
   { Icon: FaReact, cls: "-left-4 top-8 text-sky-400", delay: "0s" },

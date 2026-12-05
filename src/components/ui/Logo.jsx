@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { site } from "@/lib/site";
-import profile from "@/assets/profile/ashik.jpg";
+import profile from "@/assets/profile/ashik.png";
 
 /** Round profile-photo avatar with a gradient ring (used as the site logo). */
 export function Logo({ size = 36, className, priority = false }) {
