@@ -1,3 +1,4 @@
+
 import Script from "next/script";
 import { Figtree, Space_Grotesk } from "next/font/google";
 import "./globals.css";
@@ -11,17 +12,39 @@ import { ScrollProgress } from "@/components/animations/ScrollProgress";
 import { site } from "@/lib/site";
 import profile from "@/assets/profile/ashik.png";
 
-const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
-const space = Space_Grotesk({ subsets: ["latin"], variable: "--font-space", display: "swap" });
+const figtree = Figtree({
+  subsets: ["latin"],
+  variable: "--font-figtree",
+  display: "swap",
+});
+
+const space = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space",
+  display: "swap",
+});
 
 export const metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: `%s | ${site.name}` },
+
+  title: {
+    default: site.title,
+    template: `%s | ${site.name}`,
+  },
+
   description: site.description,
   keywords: site.keywords,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
-  alternates: { canonical: "/" },
+
+  // Google Search Console Verification
+  verification: {
+    google: "5aCyAAEb_tmE-fp8rIL8-P8brlJInxfsCDNH6ehjaVw",
+  },
+  alternates: {
+    canonical: "/",
+  },
+
   openGraph: {
     type: "website",
     url: "/",
@@ -30,8 +53,17 @@ export const metadata = {
     description: site.description,
     locale: "en_US",
   },
-  twitter: { card: "summary_large_image", title: site.title, description: site.description },
-  robots: { index: true, follow: true },
+
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export const viewport = {
@@ -50,7 +82,12 @@ const personJsonLd = {
   jobTitle: site.roles[0],
   email: `mailto:${site.email}`,
   telephone: site.phone.tel,
-  address: { "@type": "PostalAddress", addressLocality: "Nilphamari", addressRegion: "Rangpur", addressCountry: "BD" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Nilphamari",
+    addressRegion: "Rangpur",
+    addressCountry: "BD",
+  },
   sameAs: Object.values(site.social),
 };
 
@@ -59,14 +96,27 @@ const seenScript = `try{if(localStorage.getItem("am-intro-seen")==="1")document.
 
 export default function RootLayout({ children }) {
   const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
-  const vercelAnalytics = process.env.NEXT_PUBLIC_VERCEL_ANALYTICS === "1";
+  const vercelAnalytics =
+    process.env.NEXT_PUBLIC_VERCEL_ANALYTICS === "1";
 
   return (
-    <html lang="en" className={`${figtree.variable} ${space.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${figtree.variable} ${space.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: seenScript }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd),
+          }}
+        />
       </head>
+
       <body className="min-h-svh">
         <Providers>
           <a
@@ -75,21 +125,36 @@ export default function RootLayout({ children }) {
           >
             Skip to content
           </a>
+
           {site.intro && <Preloader />}
+
           <ScrollProgress />
           <Background />
           <Navbar />
+
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
+
           <Footer />
           <LazyLayers />
         </Providers>
 
         {plausibleDomain && (
-          <Script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js" strategy="afterInteractive" />
+          <Script
+            defer
+            data-domain={plausibleDomain}
+            src="https://plausible.io/js/script.js"
+            strategy="afterInteractive"
+          />
         )}
-        {vercelAnalytics && <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />}
+
+        {vercelAnalytics && (
+          <Script
+            src="/_vercel/insights/script.js"
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );
