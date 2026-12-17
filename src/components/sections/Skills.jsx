@@ -21,7 +21,7 @@ export function Skills() {
           eyebrow="Technical skills"
           title="My tech"
           highlight="stack"
-          subtitle="Technologies and tools I use to build modern, responsive, and scalable web applications."
+          subtitle="Technologies and tools I use to build modern, responsive, and scalable web applications — including AI-assisted workflows, used in-depth with every line reviewed for the desired project goal."
         />
 
         <div role="tablist" aria-label="Skill categories" className="mb-10 flex flex-wrap justify-center gap-2">
